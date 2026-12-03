@@ -61,6 +61,33 @@ which sentences are yours so he can check them.
 - **Travel tips** (`src/content/travelResources/`): a fixed template. Short intro, then
   `### Why I like it` (bolded-lead bullets), `### Small tradeoffs`, `### Practical takeaway`,
   and a product link at the end, for example `[View on Amazon](https://www.amazon.com/dp/ASIN)`.
+  Evan carries the Anker Nano A1653 power bank every day when he travels and describes it
+  as an extra life for his phone. See `anker-nano-power-bank.md`.
+  Evan recommends a month of ChatGPT Plus for travel, especially when he does not speak
+  the language. The ChatGPT Plus tip is pinned first on the Travel Tips page.
+  Evan uses Locally AI with Qwen3.5-4B as an offline travel backup for now. The
+  Locally AI tip follows ChatGPT Plus on the Travel Tips page.
+  Evan recommends setting a credit card with no foreign transaction fees as the Apple Pay
+  default before traveling. On a bus in Kyrgyzstan, Apple Pay worked when his physical card did not.
+  Booking.com is Evan's go-to when he arrives in a new city without a place to stay.
+  He sometimes asks for a cash walk-in rate and books ahead when time or rooms are scarce.
+  Skyscanner stays a standalone travel tip. Expedia and Trip.com share a separate tip.
+  Evan saved about $400 booking an Expedia fare he found through Skyscanner. Friends
+  recommended Trip.com to him, and he has not used it himself.
+  The daily face sunscreen and clip-on sunscreen recommendations share one Travel
+  Sunscreen tip. Both original URLs redirect to the combined page.
+  The Fidelity Visa and Cash Management debit card share one Fidelity Cards for Travel
+  tip. The Visa is for purchases and the debit card is for ATM cash. Both old URLs redirect.
+  Evan recommends both Jetpac and MobiMatter for travel eSIMs. Jetpac worked great for
+  him in Europe. MobiMatter worked well and cost much less on his last trip. Compare
+  plans by route. Evan recommends switching off data roaming and the primary line,
+  then switching on data roaming for the travel eSIM. The old Jetpac URL redirects.
+  The Travel Tips index groups cards by topic and orders each group by usefulness.
+  Travel Apps and Tools comes first, with ChatGPT Plus followed by Locally AI. Booking.com
+  belongs in that group. The power bank leads Packing. Add new tips to the relevant group
+  in `src/pages/travel/resources.astro`.
+  The Travel Tips index has jump links to each topic. Tip pages have a back link above
+  the title and use the frontmatter description for cards and metadata.
 - **Blog posts** (`src/content/blog/`): long-form essays with `##` sections. Long posts get an
   automatic "On this page" contents box unless they already have a `## Contents` section.
 
@@ -119,8 +146,8 @@ which sentences are yours so he can check them.
   parameters, marks the link `rel="sponsored"`, and the footer shows the required disclosure.
   Write plain Amazon links in content; never hardcode the tag. After changing the tag locally,
   delete `.astro/data-store.json` before building, since Astro caches rendered markdown.
-- **Referral links must say he benefits.** The Jetpac link says "(and gives me a small
-  credit too)". Do the same for any new referral link.
+- **Referral links must say he benefits.** The Jetpac link in the travel eSIM tip
+  discloses the small credit Evan gets when someone uses the offer.
 
 ## Images
 

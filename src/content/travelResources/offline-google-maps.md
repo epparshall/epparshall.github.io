@@ -8,25 +8,18 @@ One of the simplest travel upgrades is downloading offline Google Maps before yo
 ### Why it matters
 
 - **Works without cellular data:** Your phone’s GPS does not require cellular service. It uses satellites to determine your location. That means even with airplane mode on or no SIM installed, you can still see exactly where you are on a downloaded map. Offline maps just add the missing piece: the map data itself.
-- **Reliable backup when data isn’t working yet:** Even with an eSIM or roaming plan, there’s often a gap when you first land where data hasn’t connected yet, signal is weak in the airport, or setup is still in progress. Offline maps cover that window completely.
-- **Instant navigation on arrival:** You can immediately find your hotel, walk out of the airport confidently, use basic transit routes, and avoid relying on airport WiFi or taxis just for directions.
+- **Useful when your data has not connected yet:** You can open the downloaded map and see where you are while you get your eSIM working.
 
 ### How to set it up
 
-**Before you leave:**
-1. Open Google Maps on WiFi
-2. Search your destination city
-3. Tap the city/info panel
-4. Select **Download offline map**
-5. Expand the area to cover where you’ll actually travel
+1. On Wi-Fi, open Google Maps and tap your profile picture or initial.
+2. Tap **Offline maps**, then **Select your own map**.
+3. Include the airport, your lodging, and the area between them, then tap **Download**.
 
 ### Limitations
-- No live traffic updates
-- No real-time transit delays
-- Some business details may be outdated
-
-But core navigation still works very well.
+- Offline driving directions work when the entire route is inside the downloaded area. Live traffic and alternate routes are unavailable.
+- Google Maps cannot give you walking, cycling, or public transit directions offline. [Google Maps Help](https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&hl=en)
 
 ### Practical takeaway
 
-GPS works without cellular service, but maps usually don’t. Offline Google Maps bridges that gap so you can navigate immediately on arrival, even if your phone has zero connectivity.
+Download the map, then screenshot the route from the airport and save your lodging address somewhere you can open offline. If you are taking transit, save the line, stop, and any transfers while you still have Wi-Fi.

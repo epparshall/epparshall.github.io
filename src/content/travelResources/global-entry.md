@@ -8,7 +8,7 @@ If you travel internationally even a few times, Global Entry is one of the best 
 ### Why it’s worth it
 
 - **Global Entry is the real benefit:** TSA PreCheck speeds up domestic security, but Global Entry is what makes international travel smoother. Instead of waiting in long customs lines after landing in the U.S., you can usually clear immigration in a few minutes using kiosks or designated processing lanes.
-- **Cost vs Value:** At about $120 for 5 years (approximately $24/year), the cost is minimal for the time saved. Many travel credit cards will reimburse this fee every four to five years. The [Fidelity Visa Signature Card](/travel/resources/fidelity-visa) is a no fee credit card that reimburses up to $100.
+- **Cost vs Value:** At about $120 for 5 years (approximately $24/year), the cost is minimal for the time saved. Many travel credit cards will reimburse this fee every four to five years. The [Fidelity Visa Signature Card](/travel/resources/fidelity-travel-cards/#credit-card-for-purchases) has no annual fee and offers up to $100 in reward points for the application.
 
 ### Application process
 
@@ -19,15 +19,11 @@ Global Entry requires:
 
 The interview is typically short and straightforward. Officers already have your application and background information, so it’s mainly verification. The important thing is consistency with what you submitted.
 
-### Global Entry Mobile (official app feature)
+### Global Entry Mobile
 
-At select airports, Global Entry members can use the official Global Entry Mobile app to speed up processing. Instead of using a kiosk, you can:
-- Select your arrival airport
-- Take a live photo/selfie
-- Submit your customs declaration from your phone
-- Receive a digital receipt to show to CBP
+At participating airports, members can use the [Global Entry Mobile app](https://www.help.cbp.gov/s/article/Article-1895) to submit their travel document details and a photo. Follow the app's instructions and proceed to the CBP officer. Be ready to declare anything you are bringing in to the officer.
 
-When supported, this can make the arrival process even faster and more streamlined than the traditional kiosk flow.
+CBP also offers [Mobile Passport Control](https://cbpcomplaints.cbp.gov/s/article/Article-1366?language=en_US), a separate app that lets eligible travelers submit customs declaration information from their phones.
 
 ### Renewals
 

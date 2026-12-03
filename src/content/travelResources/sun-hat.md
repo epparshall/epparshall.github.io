@@ -21,6 +21,6 @@ Sunscreen only works where you put it, and the spots people miss are the ones a 
 
 ### Practical takeaway
 
-A hat covers the spots sunscreen misses and never needs reapplying. Pair it with a [clip-on sunscreen](/travel/resources/clip-on-sunscreen/) for everything else, and with [UPF 50+ travel pants](/travel/resources/travel-pants/) if you will be outside all day.
+A hat covers the spots sunscreen misses and never needs reapplying. Pair it with a [clip-on sunscreen](/travel/resources/travel-sunscreen/#clip-on-sunscreen-for-reapplying) for everything else, and with [UPF 50+ travel pants](/travel/resources/travel-pants/) if you will be outside all day.
 
 [View on Amazon](https://www.amazon.com/dp/B07CS2NGNQ)

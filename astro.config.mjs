@@ -84,6 +84,11 @@ export default defineConfig({
   base: '/',
   redirects: {
     '/publications': '/work',
+    '/travel/resources/clip-on-sunscreen': '/travel/resources/travel-sunscreen/',
+    '/travel/resources/face-sunscreen': '/travel/resources/travel-sunscreen/',
+    '/travel/resources/fidelity-visa': '/travel/resources/fidelity-travel-cards/',
+    '/travel/resources/fidelity-debit': '/travel/resources/fidelity-travel-cards/',
+    '/travel/resources/jetpac-esim': '/travel/resources/travel-esim/',
   },
   integrations: [sitemap()],
   markdown: {
