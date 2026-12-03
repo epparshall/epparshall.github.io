@@ -154,9 +154,9 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 		min-height: 1.75rem;
 		margin-bottom: 1rem;
 		padding: 0.22rem 0.65rem;
-		border: 1px solid rgba(166, 86, 69, 0.28);
+		border: 1px solid var(--color-accent-warm-border);
 		border-radius: 999px;
-		background: rgba(166, 86, 69, 0.08);
+		background: var(--color-accent-warm-soft);
 		color: var(--color-accent-warm);
 		font-size: 0.82rem;
 		font-weight: 750;
@@ -300,7 +300,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 		font-weight: 600;
 		letter-spacing: 0.02em;
 		padding: 0.2rem 0.65rem;
-		background-color: var(--color-surface-muted, #f4f7f5);
+		background-color: var(--color-surface-muted);
 		color: var(--color-text-light);
 		border-radius: 999px;
 		border: 1px solid var(--color-border);
@@ -477,7 +477,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 	}
 
 	.content :global(tr:nth-child(even)) {
-		background-color: rgba(238, 243, 239, 0.45);
+		background-color: color-mix(in srgb, var(--color-surface-muted) 45%, transparent);
 	}
 
 	.content :global(tr:hover) {
@@ -521,7 +521,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 	}
 
 	.series-link:hover {
-		border-color: rgba(47, 111, 94, 0.45);
+		border-color: var(--color-accent-border);
 		opacity: 1;
 	}
 

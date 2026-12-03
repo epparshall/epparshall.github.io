@@ -43,6 +43,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="color-scheme" content="light dark" />
 		<meta name="google-site-verification" content="mStX5HFaKoTwPV2GHkRx3195B4iVjpJXRhnWIZlot-8" />
 		<meta name="description" content={description} />
 		<meta name="author" content="Evan Parshall" />
@@ -135,6 +136,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 
 <style is:global>
 	:root {
+		color-scheme: light;
 		--font-sans: 'Inter Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 		--font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
 		--color-bg: #f7f8f5;
@@ -145,13 +147,41 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 		--color-accent: #2f6f5e;
 		--color-accent-strong: #1f5648;
 		--color-accent-warm: #a65645;
+		--color-accent-warm-soft: rgba(166, 86, 69, 0.08);
+		--color-accent-warm-border: rgba(166, 86, 69, 0.28);
 		--color-accent-soft: rgba(47, 111, 94, 0.12);
+		--color-accent-border: rgba(47, 111, 94, 0.45);
 		--color-border: #dce4df;
+		--color-on-accent: #fff;
+		--color-page-glow: color-mix(in srgb, var(--color-surface-muted) 80%, transparent);
 		--max-width: 980px;
 		--content-width: 760px;
 		--radius: 8px;
 		--shadow-sm: 0 1px 2px rgba(32, 39, 36, 0.05);
 		--shadow-md: 0 14px 35px rgba(32, 39, 36, 0.1);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			color-scheme: dark;
+			--color-bg: #181716;
+			--color-surface: #242220;
+			--color-surface-muted: #2e2b28;
+			--color-text: #ebe5dc;
+			--color-text-light: #bdb4a9;
+			--color-accent: #d9b789;
+			--color-accent-strong: #f1d3a9;
+			--color-accent-warm: #e9a594;
+			--color-accent-warm-soft: rgba(233, 165, 148, 0.10);
+			--color-accent-warm-border: rgba(233, 165, 148, 0.34);
+			--color-accent-soft: rgba(217, 183, 137, 0.17);
+			--color-accent-border: rgba(217, 183, 137, 0.55);
+			--color-border: #46413c;
+			--color-on-accent: #181716;
+			--color-page-glow: transparent;
+			--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.22);
+			--shadow-md: 0 14px 35px rgba(0, 0, 0, 0.28);
+		}
 	}
 
 	* {
@@ -177,7 +207,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 		line-height: 1.7;
 		color: var(--color-text);
 		background:
-			linear-gradient(180deg, rgba(238, 243, 239, 0.8) 0, rgba(247, 248, 245, 0) 18rem),
+			linear-gradient(180deg, var(--color-page-glow) 0, transparent 18rem),
 			var(--color-bg);
 		min-height: 100vh;
 		-webkit-font-smoothing: antialiased;
@@ -208,7 +238,7 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 		align-items: center;
 		gap: 1.5rem;
 		padding-bottom: 1.25rem;
-		border-bottom: 1px solid rgba(220, 228, 223, 0.85);
+		border-bottom: 1px solid color-mix(in srgb, var(--color-border) 85%, transparent);
 	}
 
 	@media (max-width: 600px) {
@@ -279,13 +309,13 @@ const isActive = (href: string) => currentPath === href || currentPath.startsWit
 		padding: 0.5rem 0.9rem;
 		border-radius: var(--radius);
 		background: var(--color-accent-strong);
-		color: #fff;
+		color: var(--color-on-accent);
 		font-weight: 650;
 	}
 
 	.skip-link:focus {
 		top: 1rem;
-		color: #fff;
+		color: var(--color-on-accent);
 	}
 
 	:focus-visible {

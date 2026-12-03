@@ -305,7 +305,7 @@ const allTags = Array.from(
 	}
 
 	.post-card a:hover {
-		border-color: rgba(47, 111, 94, 0.45);
+		border-color: var(--color-accent-border);
 		background: var(--color-surface);
 		opacity: 1;
 	}
@@ -336,9 +336,9 @@ const allTags = Array.from(
 		align-items: center;
 		min-height: 1.6rem;
 		padding: 0.2rem 0.55rem;
-		border: 1px solid rgba(166, 86, 69, 0.28);
+		border: 1px solid var(--color-accent-warm-border);
 		border-radius: 999px;
-		background: rgba(166, 86, 69, 0.08);
+		background: var(--color-accent-warm-soft);
 		color: var(--color-accent-warm);
 		font-size: 0.78rem;
 		font-weight: 750;
@@ -379,7 +379,7 @@ const allTags = Array.from(
 		font-weight: 600;
 		letter-spacing: 0.02em;
 		padding: 0.15rem 0.55rem;
-		background-color: var(--color-surface-muted, #f4f7f5);
+		background-color: var(--color-surface-muted);
 		color: var(--color-text-light);
 		border-radius: 999px;
 		border: 1px solid var(--color-border);
@@ -392,8 +392,8 @@ const allTags = Array.from(
 		align-items: center;
 		margin-bottom: 2rem;
 		padding: 0.65rem;
-		background: rgba(255, 255, 255, 0.72);
-		border: 1px solid rgba(220, 228, 223, 0.9);
+		background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+		border: 1px solid color-mix(in srgb, var(--color-border) 90%, transparent);
 		border-radius: var(--radius);
 		box-shadow: var(--shadow-sm);
 	}
@@ -405,7 +405,7 @@ const allTags = Array.from(
 		font-size: 1rem;
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius);
-		background-color: rgba(255, 255, 255, 0.95);
+		background-color: color-mix(in srgb, var(--color-surface) 95%, transparent);
 		color: var(--color-text);
 		outline: none;
 		transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
@@ -435,7 +435,7 @@ const allTags = Array.from(
 		font-weight: 650;
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius);
-		background-color: rgba(255, 255, 255, 0.95);
+		background-color: color-mix(in srgb, var(--color-surface) 95%, transparent);
 		color: var(--color-text-light);
 		cursor: pointer;
 		transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, background-color 0.2s ease;

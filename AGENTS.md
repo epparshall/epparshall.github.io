@@ -113,6 +113,10 @@ which sentences are yours so he can check them.
 - **Fonts:** Inter for the interface and headings, Source Serif 4 for long-form reading
   (`.content`, the homepage intro). Both are self-hosted through `@fontsource-variable`, so
   there are no Google Fonts requests.
+- **Color theme:** the site follows the visitor's system appearance via
+  `prefers-color-scheme`. Define both palettes in `src/layouts/BaseLayout.astro` and use
+  the shared color variables in page styles. Dark mode uses warm charcoal surfaces,
+  off-white text, and muted amber links. Evan dislikes green-tinted dark backgrounds.
 - **Flat cards:** no lift or large shadow on hover, only a border-color change. Do not
   reintroduce `transform: translateY` hover effects; they are the "template" look he rejected.
 - **Homepage:** a short intro in his voice, three hand-picked items ("Start here": Ballast,
@@ -138,6 +142,14 @@ which sentences are yours so he can check them.
   `/sitemap-index.xml` (and `/sitemap-0.xml`). `public/robots.txt` points crawlers at it.
 - **`/publications` redirects to `/work`** (`astro.config.mjs`). The tab was renamed because
   it holds an app as well as papers.
+- **Keep the Ballast Work card brief.** Include why Evan built it, how it guides breathing on
+  Apple Watch and iPhone, and links to the demo and the App Store.
+- **Underline inline links in Work card summaries.** Use the stronger accent color so they
+  stand out from the summary text.
+- **Work includes published patent applications.** Add them to `src/content/publications/`
+  with the publication date, applicant, and a link labeled with the publication number.
+  Evan was the lead inventor on the rotating machinery application (Purdue, `US20250277719A1`)
+  and a co-inventor on the adaptive lane centering application (ZF, `US20260264676A1`).
 
 ## Monetization
 

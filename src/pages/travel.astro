@@ -82,7 +82,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 		display: flex;
 		align-items: center;
 		padding: 1.35rem 1.5rem;
-		background: linear-gradient(135deg, var(--color-accent-soft), rgba(166, 86, 69, 0.08));
+		background: linear-gradient(135deg, var(--color-accent-soft), var(--color-accent-warm-soft));
 		border-radius: var(--radius);
 		text-decoration: none;
 		color: inherit;
@@ -92,7 +92,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 	}
 
 	.resources-link a:hover {
-		border-color: rgba(47, 111, 94, 0.45);
+		border-color: var(--color-accent-border);
 		opacity: 1;
 	}
 
@@ -178,7 +178,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 	}
 
 	.travel-card:hover {
-		border-color: rgba(47, 111, 94, 0.45);
+		border-color: var(--color-accent-border);
 		background: var(--color-surface);
 		opacity: 1;
 	}

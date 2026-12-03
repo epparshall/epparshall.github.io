@@ -13,10 +13,10 @@ const pubsWithContent = await Promise.all(
 );
 ---
 
-<BaseLayout title="Work" description="Research papers, professional writing, and apps by Evan Parshall, including the Ballast paced-breathing app for iPhone and Apple Watch.">
+<BaseLayout title="Work" description="Research papers, patent applications, professional writing, and apps by Evan Parshall, including Ballast for iPhone and Apple Watch.">
 	<header class="page-header">
 		<h1>Work</h1>
-		<p class="subtitle">Research papers, professional writing, and things I have built.</p>
+		<p class="subtitle">Research papers, patent applications, professional writing, and things I have built.</p>
 	</header>
 
 	<div class="pubs-list">
@@ -75,7 +75,7 @@ const pubsWithContent = await Promise.all(
 	}
 
 	.pub-card:hover {
-		border-color: rgba(47, 111, 94, 0.45);
+		border-color: var(--color-accent-border);
 		background: var(--color-surface);
 	}
 
@@ -114,6 +114,12 @@ const pubsWithContent = await Promise.all(
 
 	.pub-summary :global(p + p) {
 		margin-top: 1rem;
+	}
+
+	.pub-summary :global(a) {
+		color: var(--color-accent-strong);
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
 	}
 
 	.external-link {
