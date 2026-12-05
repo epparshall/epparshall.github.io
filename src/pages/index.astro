@@ -31,7 +31,7 @@ const featured = [
 	featuredBook && {
 		label: 'My favorite book',
 		title: featuredBook.data.title.split(':')[0],
-		blurb: `by ${featuredBook.data.author}. The book that changed how I think about why some countries get rich and others stay poor.`,
+		blurb: 'This book really changed how I think about why some countries prosper and others struggle.',
 		href: `/books/${featuredBook.id}/`,
 		image: featuredBook.data.image,
 		imageClass: 'cover',
@@ -52,12 +52,11 @@ const featured = [
 		<div class="hero-text">
 			<h1>Hi, I'm Evan!</h1>
 			<p>
-				I'm a software engineer at SEP in Westfield, Indiana. I studied engineering at Purdue,
-				and I love to travel and learn languages.
+				I studied Mechanical Engineering at Purdue and now work as a software engineer at SEP
+				in Westfield, Indiana. I love to travel, read, and learn languages.
 			</p>
 			<p>
-				I read a lot, mostly about health, history, and finance, and I write up what sticks.
-				This site is where those notes, my travel stories, and the projects I work on live.
+				I write here about the ideas that stick with me, the places I visit, and the things I build.
 			</p>
 		</div>
 		<img class="hero-image" src="/images/evan-parshall.jpg" alt="Evan Parshall" width="240" height="240" />

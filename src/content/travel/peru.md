@@ -1,7 +1,7 @@
 ---
 destination: "Peru"
 date: 2026-01-15
-description: "Two weeks between jobs: Paracas, Huacachina, Arequipa, Cusco, and a rainy 4 AM hike up to Machu Picchu."
+description: "A gap between jobs: Lima, Paracas, Huacachina, Arequipa, Cusco, and a rainy 4 AM hike up to Machu Picchu."
 image: "/images/travel/peru-machu-picchu.jpg"
 ---
 

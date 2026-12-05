@@ -1,6 +1,6 @@
 ---
 destination: "Guatemala"
-description: "Antigua, a stormy night hike up Fuego and Acatenango, and paddleboarding on Lake Atitlán."
+description: "Walking Antigua’s cobblestone streets, a stormy volcano hike, and paddleboarding on Lake Atitlán."
 date: 2024-09-01
 image: "/images/travel/acatenango-summit.jpg"
 ---

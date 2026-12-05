@@ -1,7 +1,7 @@
 ---
 destination: "India"
 date: 2024-12-01
-description: "Two weeks across Rajasthan, Rishikesh, and Agra with my friends Junaid and Colin, and Junaid as our translator."
+description: "Traveling across Rajasthan, Rishikesh, Agra, and Delhi with my friends Junaid and Colin."
 image: "/images/travel/taj-mahal-selfie.jpg"
 ---
 

@@ -1,7 +1,7 @@
 ---
 destination: "Germany"
 date: 2025-03-15
-description: "Two weeks deciding on a PhD at TUM: Munich, night trains to Berlin, Stuttgart, Dachau, and why I came home."
+description: "Checking out a PhD program in Munich turned into a trip through Germany, including stops in Berlin, Frankfurt, Stuttgart, and Dachau."
 image: "/images/travel/germany-pariser-platz.jpg"
 ---
 

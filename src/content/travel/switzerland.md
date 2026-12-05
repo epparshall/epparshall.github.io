@@ -1,7 +1,7 @@
 ---
 destination: "Switzerland"
 date: 2025-12-01
-description: "Two weeks with Swiss friends: trains timed to the minute, chocolate factories, four languages, and what a functional country costs."
+description: "Trains timed to the minute, chocolate factories, four languages, and what a functional country costs."
 image: "/images/travel/switzerland-lugano-streets.jpg"
 ---
 

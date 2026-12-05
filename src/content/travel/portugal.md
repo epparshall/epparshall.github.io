@@ -1,7 +1,7 @@
 ---
 destination: "Portugal"
 date: 2023-12-01
-description: "My first solo trip: a week in Lisbon with day trips to Sintra and Belém, fado, and one bad case of food poisoning."
+description: "My first solo trip: a week in Lisbon with day trips to Sintra and Belém."
 image: "/images/travel/lisbon-balcony.jpg"
 ---
 

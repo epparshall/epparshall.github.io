@@ -58,6 +58,19 @@ which sentences are yours so he can check them.
 - **Travel stories** (`src/content/travel/`): mostly chronological narrative, with cultural,
   political, and economic observations woven in, then practical advice near the end.
   `date` is the month of the trip, not the date it was written.
+  The Germany card opens with “Checking out a PhD program in Munich” and names Berlin,
+  Frankfurt, Stuttgart, and Dachau. The night trains are in the story.
+  Travel cards use one or two short, connected sentences built around a moment or reason
+  for the trip. Evan prefers openings that lead with an activity, a detail, or a short
+  fragment. Include the trip length when it matters. The Guatemala card names Antigua’s
+  cobblestone streets, a stormy volcano hike, and paddleboarding on Lake Atitlán. The
+  India card includes Rajasthan, Rishikesh, Agra, and Delhi
+  and names Evan’s friends Junaid and Colin.
+  The Switzerland card starts with trains timed to the minute and lists the trip highlights.
+  The Portugal card calls it Evan’s first solo trip and mentions Lisbon, Sintra, and Belém.
+  The Spain card joins helping Evan’s sister move from Madrid to Barcelona and climbing
+  the Sagrada Família towers with a simple “and.”
+  The Colombia card opens with “A semester in Medellín” and uses “Colombian slang.”
 - **Travel tips** (`src/content/travelResources/`): a fixed template. Short intro, then
   `### Why I like it` (bolded-lead bullets), `### Small tradeoffs`, `### Practical takeaway`,
   and a product link at the end, for example `[View on Amazon](https://www.amazon.com/dp/ASIN)`.
@@ -121,8 +134,13 @@ which sentences are yours so he can check them.
   reintroduce `transform: translateY` hover effects; they are the "template" look he rejected.
 - **Homepage:** a short intro in his voice, three hand-picked items ("Start here": Ballast,
   the book set by `FEATURED_BOOK`, and the trip set by `FEATURED_TRIP` in
-  `src/pages/index.astro`), recent
-  writing, and contact links. Avoid generic "Collections" card grids.
+  `src/pages/index.astro`), recent writing, and contact links. The intro uses two short
+  paragraphs in Evan's wording. The first names Mechanical Engineering at Purdue, his work
+  at SEP, and his interests. The second says what he writes about.
+  The featured book blurb is one sentence about how the book changed his thinking.
+  The featured trip uses the story's frontmatter description. The Peru summary opens
+  with a gap between jobs and lists the stops from Lima to Machu Picchu.
+  Avoid generic "Collections" card grids.
 - **Accessibility:** the current nav item is marked, there is a skip link, and keyboard focus
   is visible. Keep all of that working.
 - **Mobile:** check every layout change at phone width (375px) with no sideways page scroll.

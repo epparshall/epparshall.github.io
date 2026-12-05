@@ -1,7 +1,7 @@
 ---
 destination: "Colombia"
 date: 2020-01-01
-description: "A semester at EAFIT in Medellín: classes in Spanish, ultimate frisbee, paisa slang, and a study abroad cut short by COVID."
+description: "A semester in Medellín: classes in Spanish, ultimate frisbee, Colombian slang, and a study abroad cut short by COVID."
 image: "/images/travel/colombia-parque-arvi.jpg"
 ---
 

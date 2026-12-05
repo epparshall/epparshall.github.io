@@ -1,7 +1,7 @@
 ---
 destination: "Spain"
 date: 2022-06-15
-description: "Helping my sister move from Madrid to Barcelona, and climbing the towers of the Sagrada Família."
+description: "Helping my sister move from Madrid to Barcelona and climbing the towers of the Sagrada Família."
 image: "/images/travel/spain-family.jpg"
 ---
 
