@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { affiliate, amazonBookUrl } from '../../config/affiliate.mjs';
 
@@ -13,22 +13,12 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-// Get the rank
-const rankingsEntry = await getEntry('rankings', 'rankings');
-const favoriteOrder = rankingsEntry?.data.favoriteBooks || [];
-const honorableMentionsOrder = rankingsEntry?.data.honorableMentions || [];
-
-const rankIndex = favoriteOrder.indexOf(entry.id);
-const rank = rankIndex !== -1 ? rankIndex + 1 : null;
-const isHonorableMention = honorableMentionsOrder.includes(entry.id);
 const shortTitle = entry.data.title.split(':')[0];
 const buyUrl = amazonBookUrl(shortTitle, entry.data.author);
 const pageUrl = new URL(`/books/${entry.id}/`, Astro.site).toString();
 const evan = { '@type': 'Person', name: 'Evan Parshall', url: 'https://epparshall.github.io' };
 
-// Tells search engines this page is a review of a specific book. Google only shows
-// review stars when reviewRating is present, so set `rating` in a book's frontmatter
-// to get them.
+// Identifies the reviewed book in the page metadata.
 const reviewJsonLd = {
 	'@type': 'Review',
 	name: `${shortTitle} by ${entry.data.author}: Book Review`,
@@ -43,9 +33,6 @@ const reviewJsonLd = {
 			.map((name) => ({ '@type': 'Person', name })),
 		...(entry.data.image && { image: new URL(entry.data.image, Astro.site).toString() }),
 	},
-	...(entry.data.rating && {
-		reviewRating: { '@type': 'Rating', ratingValue: entry.data.rating, bestRating: 5, worstRating: 1 },
-	}),
 	...(entry.data.finishDate && { datePublished: entry.data.finishDate.toISOString().slice(0, 10) }),
 };
 ---
@@ -59,8 +46,6 @@ const reviewJsonLd = {
 >
 	<article class="book-detail">
 		<header>
-			{rank && <p class="rank">#{rank} Favorite</p>}
-			{isHonorableMention && <p class="rank">Honorable Mention</p>}
 			<div class="header-content">
 				{entry.data.image && (
 					<div class="book-cover">
@@ -70,18 +55,13 @@ const reviewJsonLd = {
 				<div class="book-titles">
 					<h1>{entry.data.title}</h1>
 					<p class="author">by {entry.data.author}</p>
-					<div class="meta">
-						{entry.data.rating && (
-							<span class="rating">{entry.data.rating}/5 stars</span>
-						)}
-						<a
-							class="buy-link"
-							href={buyUrl}
-							rel={affiliate.amazonTag ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
-						>
-							Find this book &rarr;
-						</a>
-					</div>
+					<a
+						class="buy-link"
+						href={buyUrl}
+						rel={affiliate.amazonTag ? 'sponsored noopener noreferrer' : 'noopener noreferrer'}
+					>
+						Find this book &rarr;
+					</a>
 				</div>
 			</div>
 		</header>
@@ -103,19 +83,6 @@ const reviewJsonLd = {
 
 	.book-detail header {
 		margin-bottom: 4rem;
-	}
-
-	.rank {
-		font-size: 0.85rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--color-accent);
-		margin-bottom: 1.5rem;
-		display: inline-block;
-		padding: 0.25rem 0.75rem;
-		background: var(--color-accent-soft);
-		border-radius: var(--radius);
 	}
 
 	.header-content {
@@ -156,23 +123,8 @@ const reviewJsonLd = {
 		font-weight: 400;
 	}
 
-	.meta {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-	}
-
-	.rating {
-		font-weight: 700;
-		color: var(--color-text);
-		font-size: 0.95rem;
-		background: var(--color-surface);
-		padding: 0.4rem 0.8rem;
-		border-radius: var(--radius);
-		border: 1px solid var(--color-border);
-	}
-
 	.buy-link {
+		display: inline-block;
 		font-size: 0.95rem;
 		font-weight: 650;
 		color: var(--color-accent-strong);
@@ -234,10 +186,6 @@ const reviewJsonLd = {
 
 		.author {
 			font-size: 1.25rem;
-		}
-
-		.meta {
-			justify-content: center;
 		}
 
 		.content {

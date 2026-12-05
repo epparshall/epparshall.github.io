@@ -23,7 +23,7 @@ Working on this site with an AI agent? `AGENTS.md` has the writing style, design
 ## Where things live
 
 - `src/content/` holds all writing as markdown, one folder per collection (`blog`, `books`, `travel`, `travelResources`, `publications`). The schema for each is in `src/content.config.ts`.
-- `src/content/rankings.json` orders the books page.
+- `src/content/book-groups.json` defines the Books page categories and the order within them.
 - `src/pages/` holds the page templates. `/publications` redirects to `/work` (see `astro.config.mjs`).
 - `src/config/affiliate.mjs` holds the Amazon Associates tag. Leave it empty and links stay untagged; set it and every Amazon link is tagged and the footer shows the disclosure.
 - `readme/` holds the card at the top of this README. Edit the text in `readme/build_card.py` and run `python3 readme/build_card.py` (needs numpy, opencv-python, and Pillow). It writes both SVGs under new hashed names and updates the links above, which stops GitHub showing a cached old card.

@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "id": "history",
+      "title": "History & Politics",
+      "books": [
+        "why-nations-fail",
+        "atlas-shrugged",
+        "sapiens",
+        "factfulness"
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health & Medicine",
+      "books": [
+        "how-not-to-age",
+        "outlive",
+        "why-we-sleep",
+        "the-gene",
+        "the-emperor-of-all-maladies",
+        "breath",
+        "blind-spots"
+      ]
+    },
+    {
+      "id": "psychology",
+      "title": "Psychology & Communication",
+      "books": [
+        "behave",
+        "the-speed-of-trust",
+        "the-culture-map",
+        "fluent-forever",
+        "wanting"
+      ]
+    },
+    {
+      "id": "science",
+      "title": "Math & Science",
+      "books": [
+        "data-driven-science-and-engineering",
+        "the-hidden-life-of-trees",
+        "naked-statistics",
+        "cryptography"
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money & Investing",
+      "books": [
+        "quit-like-a-millionaire",
+        "a-random-walk-down-wall-street",
+        "the-bitcoin-standard",
+        "the-richest-man-in-babylon"
+      ]
+    }
+  ]
+}

@@ -54,7 +54,7 @@ which sentences are yours so he can check them.
 
 - **Book reviews** (`src/content/books/`): how he came across the book, the core ideas with
   concrete examples and numbers, how it changed what he does, fair criticisms, a
-  recommendation. Frontmatter: `title`, `author`, `image`, `rating`.
+  recommendation. Frontmatter: `title`, `author`, and `image`.
 - **Travel stories** (`src/content/travel/`): mostly chronological narrative, with cultural,
   political, and economic observations woven in, then practical advice near the end.
   `date` is the month of the trip, not the date it was written.
@@ -120,7 +120,8 @@ which sentences are yours so he can check them.
 - **Flat cards:** no lift or large shadow on hover, only a border-color change. Do not
   reintroduce `transform: translateY` hover effects; they are the "template" look he rejected.
 - **Homepage:** a short intro in his voice, three hand-picked items ("Start here": Ballast,
-  the #1 book, and the trip set by `FEATURED_TRIP` in `src/pages/index.astro`), recent
+  the book set by `FEATURED_BOOK`, and the trip set by `FEATURED_TRIP` in
+  `src/pages/index.astro`), recent
   writing, and contact links. Avoid generic "Collections" card grids.
 - **Accessibility:** the current nav item is marked, there is a skip link, and keyboard focus
   is visible. Keep all of that working.
@@ -128,9 +129,12 @@ which sentences are yours so he can check them.
 
 ## Content and SEO conventions
 
-- **Book ratings follow the ranking** in `src/content/rankings.json`: #1-5 get 5 stars,
-  #6-10 get 4.5, #11-15 get 4, #16-20 get 3.5, honorable mentions get 3. Nothing below 3. If
-  a book moves in the ranking, update its `rating` to match.
+- **All books are grouped by topic** in `src/content/book-groups.json`. Add every new
+  review to its topic and keep the established order within each category. The index
+  uses compact, wrapping jump links with 44px tap targets on phones. Book covers scale
+  down on narrow screens to give long titles more room. Books have no stars or numeric ranks.
+  Quit Like a Millionaire leads Money & Investing. The Gene and Blind Spots belong in
+  Health & Medicine. The science topic is called Math & Science.
 - **Book page titles** read "<Book> by <Author>: Book Review" to match how people search.
   Book pages carry schema.org `Review` markup and blog posts carry `BlogPosting` markup,
   passed to `BaseLayout` through its `jsonLd` prop.

@@ -14,11 +14,9 @@ const recentPosts = (await getCollection('blog', ({ data }) => data.draft !== tr
 	})
 	.slice(0, 4);
 
-// The three hand-picked things on the home page. The book is always the #1 favorite;
-// change FEATURED_TRIP to feature a different trip (its file name in src/content/travel).
+const FEATURED_BOOK = 'why-nations-fail';
 const FEATURED_TRIP = 'peru';
-const rankings = await getEntry('rankings', 'rankings');
-const topBook = rankings ? await getEntry('books', rankings.data.favoriteBooks[0]) : undefined;
+const featuredBook = await getEntry('books', FEATURED_BOOK);
 const trip = await getEntry('travel', FEATURED_TRIP);
 
 const featured = [
@@ -30,16 +28,12 @@ const featured = [
 		image: '/images/work/ballast-icon.png',
 		imageClass: 'icon',
 	},
-	topBook && {
+	featuredBook && {
 		label: 'My favorite book',
-		title: topBook.data.title.split(':')[0],
-		blurb: `by ${topBook.data.author}. ${
-			topBook.id === 'why-nations-fail'
-				? 'The book that changed how I think about why some countries get rich and others stay poor.'
-				: 'Number one on my list of favorites.'
-		}`,
-		href: `/books/${topBook.id}`,
-		image: topBook.data.image,
+		title: featuredBook.data.title.split(':')[0],
+		blurb: `by ${featuredBook.data.author}. The book that changed how I think about why some countries get rich and others stay poor.`,
+		href: `/books/${featuredBook.id}/`,
+		image: featuredBook.data.image,
 		imageClass: 'cover',
 	},
 	trip && {

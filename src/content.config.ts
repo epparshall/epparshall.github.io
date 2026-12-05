@@ -21,16 +21,18 @@ const books = defineCollection({
 		title: z.string(),
 		author: z.string(),
 		image: z.string().optional(),
-		rating: z.number().min(1).max(5).optional(),
 		finishDate: z.date().optional(),
 	}),
 });
 
-const rankings = defineCollection({
-	loader: glob({ pattern: 'rankings.json', base: "./src/content" }),
+const bookGroups = defineCollection({
+	loader: glob({ pattern: 'book-groups.json', base: "./src/content" }),
 	schema: z.object({
-		favoriteBooks: z.array(z.string()),
-		honorableMentions: z.array(z.string()).optional(),
+		categories: z.array(z.object({
+			id: z.string(),
+			title: z.string(),
+			books: z.array(z.string()),
+		})),
 	})
 });
 
@@ -66,7 +68,7 @@ const travelResources = defineCollection({
 export const collections = {
 	blog,
 	books,
-	rankings,
+	bookGroups,
 	travel,
 	travelResources,
 	publications,

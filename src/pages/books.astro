@@ -3,112 +3,58 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const books = await getCollection('books');
-const rankingsEntry = await getEntry('rankings', 'rankings');
-const favoriteOrder = rankingsEntry?.data.favoriteBooks || [];
-const honorableMentionsOrder = rankingsEntry?.data.honorableMentions || [];
-
-// Map books by ID for easy lookup
-const bookMap = Object.fromEntries(books.map(book => [book.id, book]));
-
-// Get ranked books in order
-const rankedBooks = favoriteOrder
-	.map(id => bookMap[id])
-	.filter(Boolean);
-
-// Get honorable mentions in order
-const honorableMentions = honorableMentionsOrder
-	.map(id => bookMap[id])
-	.filter(Boolean);
-
-// Get any other books that aren't in either list
-const otherBooks = books.filter(book =>
-	!favoriteOrder.includes(book.id) && !honorableMentionsOrder.includes(book.id)
-);
+const bookById = new Map(books.map(book => [book.id, book]));
+const bookGroups = await getEntry('bookGroups', 'book-groups');
+const sections = (bookGroups?.data.categories ?? []).map(category => ({
+	anchor: category.id,
+	title: category.title,
+	books: category.books.map(id => bookById.get(id)).filter(book => book !== undefined),
+})).filter(section => section.books.length > 0);
 ---
 
-<BaseLayout title="Books" description="Evan Parshall's ranked list of favorite books, with a full review of each one.">
+<BaseLayout title="Books" description="Evan Parshall's book reviews, grouped by topic.">
 	<header class="page-header">
 		<h1>Books</h1>
 		<p class="subtitle">We live only one life, but through books we borrow fragments of thousands more. Every truly great book leaves a small graveyard of old beliefs behind it.</p>
+		{sections.length > 0 && (
+			<nav aria-label="Book topics">
+				<ul class="topic-links">
+					{sections.map(section => <li><a href={`#${section.anchor}`}>{section.title}</a></li>)}
+				</ul>
+			</nav>
+		)}
 	</header>
 
-	<section class="book-section">
-		<h2 class="section-title">Top Favorites</h2>
-		<div class="book-list">
-			{rankedBooks.map((book, index) => (
-				<article class="book-item">
-					<div class="rank">#{index + 1}</div>
-					{book.data.image && (
-						<div class="book-cover">
-							<a href={`/books/${book.id}`} tabindex="-1" aria-hidden="true">
-								<img src={book.data.image} alt="" loading="lazy" decoding="async" />
-							</a>
-						</div>
-					)}
-					<div class="book-info">
-						<h3><a class="card-link" href={`/books/${book.id}`}>{book.data.title}</a></h3>
-						<p class="author">by {book.data.author}</p>
-						<div class="meta">
-							{book.data.rating && (
-								<span class="rating">{book.data.rating}/5 stars</span>
-							)}
-						</div>
-					</div>
-				</article>
-			))}
-		</div>
-	</section>
-
-	{honorableMentions.length > 0 && (
-		<section class="book-section">
-			<h2 class="section-title">Honorable Mentions</h2>
-			<div class="book-list">
-				{honorableMentions.map((book) => (
-					<article class="book-item">
-						<div class="rank">HM</div>
+	{sections.map(({ anchor, title, books }) => (
+		<section class="book-section" aria-labelledby={anchor}>
+			<h2 id={anchor} tabindex="-1">{title}</h2>
+			<ul class="book-list">
+				{books.map(book => (
+					<li class="book-item">
 						{book.data.image && (
 							<div class="book-cover">
-								<a href={`/books/${book.id}`} tabindex="-1" aria-hidden="true">
-									<img src={book.data.image} alt="" loading="lazy" decoding="async" />
-								</a>
+								<img src={book.data.image} alt="" loading="lazy" decoding="async" />
 							</div>
 						)}
 						<div class="book-info">
-							<h3><a class="card-link" href={`/books/${book.id}`}>{book.data.title}</a></h3>
+							<h3><a class="card-link" href={`/books/${book.id}/`}>{book.data.title}</a></h3>
 							<p class="author">by {book.data.author}</p>
 						</div>
-					</article>
+					</li>
 				))}
-			</div>
+			</ul>
 		</section>
-	)}
-
-	{otherBooks.length > 0 && (
-		<section class="book-section">
-			<h2 class="section-title">Other Reads</h2>
-			<div class="book-list">
-				{otherBooks.map((book) => (
-					<article class="book-item">
-						<div class="rank">-</div>
-						<div class="book-info">
-							<h3><a class="card-link" href={`/books/${book.id}`}>{book.data.title}</a></h3>
-							<p class="author">by {book.data.author}</p>
-						</div>
-					</article>
-				))}
-			</div>
-		</section>
-	)}
+	))}
 </BaseLayout>
 
 <style>
 	.page-header {
-		margin-bottom: 4rem;
+		margin-bottom: 1.75rem;
 	}
 
 	.page-header h1 {
 		font-size: clamp(2.75rem, 6vw, 4rem);
-		margin-bottom: 1.5rem;
+		margin-bottom: 0.75rem;
 		letter-spacing: 0;
 		line-height: 1.08;
 	}
@@ -118,31 +64,53 @@ const otherBooks = books.filter(book =>
 		color: var(--color-text-light);
 		max-width: 60ch;
 		line-height: 1.6;
+		margin-bottom: 0.5rem;
 	}
 
-	.book-section {
-		margin-top: 5rem;
+	.topic-links {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: 0.875rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
-	.section-title {
-		font-size: 0.85rem;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--color-text-light);
-		margin-bottom: 2rem;
-		border-bottom: 1px solid var(--color-border);
-		padding-bottom: 0.5rem;
-		display: inline-block;
+	.topic-links li {
+		margin: 0;
+	}
+
+	.topic-links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+	}
+
+	.book-section + .book-section {
+		margin-top: 2.5rem;
+	}
+
+	.book-section h2 {
+		margin: 0 0 0.875rem;
+		font-size: 1.25rem;
+		scroll-margin-top: 1rem;
 	}
 
 	.book-list {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: 1rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
 	.book-item {
+		position: relative;
+		margin: 0;
 		display: flex;
 		gap: 1.5rem;
 		align-items: center;
@@ -154,11 +122,7 @@ const otherBooks = books.filter(book =>
 		transition: border-color 0.2s ease;
 	}
 
-	.book-item {
-		position: relative;
-	}
-
-	/* The title link covers the whole card so the hover lift matches what is clickable. */
+	/* The title link covers the entire card. */
 	.card-link::after {
 		content: '';
 		position: absolute;
@@ -169,17 +133,6 @@ const otherBooks = books.filter(book =>
 	.book-item:hover {
 		border-color: var(--color-accent-border);
 		background: var(--color-surface);
-	}
-
-	.rank {
-		font-size: 1rem;
-		font-weight: 700;
-		color: var(--color-accent);
-		min-width: 2.5rem;
-		text-align: center;
-		padding: 0.25rem 0.5rem;
-		background: var(--color-accent-soft);
-		border-radius: var(--radius);
 	}
 
 	.book-cover {
@@ -198,6 +151,8 @@ const otherBooks = books.filter(book =>
 
 	.book-info {
 		flex: 1;
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.book-info h3 {
@@ -214,20 +169,13 @@ const otherBooks = books.filter(book =>
 
 	.author {
 		color: var(--color-text-light);
-		margin-bottom: 0.75rem;
+		margin: 0;
 		font-size: 1.1rem;
-	}
-
-	.meta {
-		font-size: 0.85rem;
-		font-weight: 600;
-		color: var(--color-text);
 	}
 
 	@media (max-width: 600px) {
 		.page-header {
-			margin-bottom: 1.75rem;
-			text-align: left;
+			margin-bottom: 1.25rem;
 		}
 
 		.page-header h1 {
@@ -238,26 +186,20 @@ const otherBooks = books.filter(book =>
 		.subtitle {
 			font-size: 1rem;
 			line-height: 1.45;
-			margin-bottom: 0;
 		}
 
-		.book-section {
-			margin-top: 2.25rem;
-		}
-
-		.section-title {
-			margin-bottom: 1rem;
+		.topic-links a {
+			min-height: 44px;
 		}
 
 		.book-item {
-			padding: 1rem;
-			gap: 1rem;
+			padding: 0.875rem;
+			gap: 0.75rem;
 			align-items: flex-start;
-			text-align: left;
 		}
 
 		.book-cover {
-			width: 82px;
+			width: clamp(3.5rem, 18vw, 5rem);
 		}
 
 		.book-info h3 {
@@ -266,7 +208,6 @@ const otherBooks = books.filter(book =>
 
 		.author {
 			font-size: 1rem;
-			margin-bottom: 0.5rem;
 		}
 	}
 </style>
