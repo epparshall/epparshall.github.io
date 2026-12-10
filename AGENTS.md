@@ -103,11 +103,18 @@ which sentences are yours so he can check them.
   the title and use the frontmatter description for cards and metadata.
 - **Blog posts** (`src/content/blog/`): long-form essays with `##` sections. Long posts get an
   automatic "On this page" contents box unless they already have a `## Contents` section.
+  Keep the original `pubDate` and set `updatedDate` when a post changes substantively.
+  The post header shows both dates when present, and BlogPosting uses `dateModified`.
+  Use sentence case for header metadata and keep each date inline with its label.
+  On phones, the update moves to a second line below the publication date and reading time.
   When importing a draft, leave editorial notes out of the article. Use root-relative paths
   for links to other pages and fragment links for sections of the same post. The skincare
   post preserves its numbered references and links each in-text number to its reference.
   Its opening routine summary keeps the steps compact, with morning and night side by side
   on wide screens and stacked on phones.
+  The morning smoothie blurb opens with “I add one serving of Great Value Pepitas.”
+  The recipe gives the measurement (1/4 cup). The blurb names protein and iron and
+  says that a study found pumpkin seed oil improved hair growth in men.
 
 ## Accuracy rules
 

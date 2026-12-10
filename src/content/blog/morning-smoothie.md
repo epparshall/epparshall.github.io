@@ -2,6 +2,7 @@
 title: "I Drink the Same Smoothie Every Morning. Here's What's In It."
 description: "A deep dive into the ingredients, benefits, and science behind my daily nutrient-dense smoothie."
 pubDate: 2026-05-27
+updatedDate: 2026-12-09
 tags: ["Health", "Productivity"]
 ---
 
@@ -33,6 +34,8 @@ This is the part where I'd lose people if I tried to feed it to them on a plate.
 
 **Chia, hemp, and flax seeds.** A spoonful of each. Chia and flax give you plant-based omega-3 (ALA); hemp gives you a surprisingly complete protein.
 
+**Pumpkin seeds.** I add one serving of Great Value Pepitas. They give me some extra protein and iron in the morning. I started adding them after reading a study that found pumpkin seed oil improved hair growth in men. ([Cho et al., 2014](https://pubmed.ncbi.nlm.nih.gov/24864154/))
+
 **Turmeric and black pepper.** This pairing sounds the weirdest and is actually the most studied. Curcumin, the active compound in turmeric, is famously anti-inflammatory but famously hard for your body to absorb. Piperine, the active compound in black pepper, increases curcumin bioavailability by something like 20x. The number traces back to a single human study from 1998, so take it with a grain of salt (and a grain of pepper), but the directional effect is real.
 
 **Wheat germ.** A spoonful. It's the most nutrient-dense part of the wheat kernel, the part that gets discarded in white flour. B vitamins, vitamin E, magnesium, zinc. It is also one of the richest food sources of spermidine, a compound that has been getting attention in longevity research for triggering autophagy, which is your cells' own cleanup-and-recycle process.
@@ -61,7 +64,7 @@ Here's the order:
 
 1. Greens first. A big handful, packed down. They go on the bottom of the cup, which is the farthest point from the blade.
 2. Frozen berries. A generous scoop on top of the greens.
-3. Everything small. Cranberries, the Brazil nut, amla powder, chia, hemp, flax, turmeric, black pepper, wheat germ. Just dump it all in. A splash of apple cider vinegar in there too.
+3. Everything small. Cranberries, the Brazil nut, amla powder, chia, hemp, flax, 1/4 cup of pumpkin seeds, turmeric, black pepper, wheat germ. Just dump it all in. A splash of apple cider vinegar in there too.
 4. Banana. Broken into thirds.
 5. Unsweetened soy milk last. Fill until it touches the banana. The liquid ends up right next to the blade when you flip it, which is what gets the blending started.
 
