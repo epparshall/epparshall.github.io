@@ -103,6 +103,11 @@ which sentences are yours so he can check them.
   the title and use the frontmatter description for cards and metadata.
 - **Blog posts** (`src/content/blog/`): long-form essays with `##` sections. Long posts get an
   automatic "On this page" contents box unless they already have a `## Contents` section.
+  When importing a draft, leave editorial notes out of the article. Use root-relative paths
+  for links to other pages and fragment links for sections of the same post. The skincare
+  post preserves its numbered references and links each in-text number to its reference.
+  Its opening routine summary keeps the steps compact, with morning and night side by side
+  on wide screens and stacked on phones.
 
 ## Accuracy rules
 
@@ -126,6 +131,7 @@ which sentences are yours so he can check them.
 - **Fonts:** Inter for the interface and headings, Source Serif 4 for long-form reading
   (`.content`, the homepage intro). Both are self-hosted through `@fontsource-variable`, so
   there are no Google Fonts requests.
+  Automatic blog contents lists use Source Serif 4 with a sentence-case Inter label.
 - **Color theme:** the site follows the visitor's system appearance via
   `prefers-color-scheme`. Define both palettes in `src/layouts/BaseLayout.astro` and use
   the shared color variables in page styles. Dark mode uses warm charcoal surfaces,
