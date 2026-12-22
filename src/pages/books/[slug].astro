@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { affiliate, amazonBookUrl } from '../../config/affiliate.mjs';
+import { imageAttributes } from '../../lib/images.mjs';
 
 export async function getStaticPaths() {
 	const bookEntries = await getCollection('books');
@@ -12,6 +13,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const coverAttrs = entry.data.image ? await imageAttributes(entry.data.image, '200px') : {};
 
 const shortTitle = entry.data.title.split(':')[0];
 const buyUrl = amazonBookUrl(shortTitle, entry.data.author);
@@ -49,7 +51,7 @@ const reviewJsonLd = {
 			<div class="header-content">
 				{entry.data.image && (
 					<div class="book-cover">
-						<img src={entry.data.image} alt={entry.data.title} />
+						<img src={entry.data.image} alt={entry.data.title} {...coverAttrs} />
 					</div>
 				)}
 				<div class="book-titles">
@@ -70,7 +72,7 @@ const reviewJsonLd = {
 			<Content />
 		</div>
 		<footer>
-			<a href="/books">&larr; Back to all books</a>
+			<a href="/books/">&larr; Back to all books</a>
 		</footer>
 	</article>
 </BaseLayout>

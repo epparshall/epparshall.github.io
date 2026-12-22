@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { imageAttributes } from '../lib/images.mjs';
 
 // A multi-part series shows once, as its first part, so it cannot crowd out other posts.
 const seen = new Set<string>();
@@ -19,12 +20,12 @@ const FEATURED_TRIP = 'peru';
 const featuredBook = await getEntry('books', FEATURED_BOOK);
 const trip = await getEntry('travel', FEATURED_TRIP);
 
-const featured = [
+const featuredItems = [
 	{
 		label: 'Something I built',
 		title: 'Ballast',
 		blurb: 'A free paced-breathing app for iPhone and Apple Watch. I built it to keep the count for box breathing with haptic taps on my wrist.',
-		href: '/work',
+		href: '/work/',
 		image: '/images/work/ballast-icon.png',
 		imageClass: 'icon',
 	},
@@ -40,14 +41,28 @@ const featured = [
 		label: 'A trip worth reading about',
 		title: trip.data.destination,
 		blurb: trip.data.description,
-		href: `/travel/${trip.id}`,
+		href: `/travel/${trip.id}/`,
 		image: trip.data.image,
 		imageClass: 'photo',
 	},
 ].filter(Boolean) as { label: string; title: string; blurb: string; href: string; image?: string; imageClass: string }[];
+
+const featured = await Promise.all(featuredItems.map(async (item) => ({
+	...item,
+	imageAttrs: item.image
+		? await imageAttributes(item.image, item.imageClass === 'cover' ? '90px' : '(max-width: 768px) 100vw, 300px')
+		: {},
+})));
+
+// Tells Google which name to show for the site in search results.
+const websiteJsonLd = {
+	'@type': 'WebSite',
+	name: 'Evan Parshall',
+	url: new URL('/', Astro.site).toString(),
+};
 ---
 
-<BaseLayout title="Home">
+<BaseLayout title="Home" jsonLd={websiteJsonLd}>
 	<section class="hero">
 		<div class="hero-text">
 			<h1>Hi, I'm Evan!</h1>
@@ -68,7 +83,7 @@ const featured = [
 			{featured.map((item) => (
 				<a class="featured-item" href={item.href}>
 					<span class={`featured-media ${item.imageClass}`}>
-						{item.image && <img src={item.image} alt="" decoding="async" />}
+						{item.image && <img src={item.image} alt="" loading="lazy" decoding="async" {...item.imageAttrs} />}
 					</span>
 					<span class="featured-label">{item.label}</span>
 					<span class="featured-title">{item.title}</span>
@@ -83,7 +98,7 @@ const featured = [
 		<ul class="recent-list">
 			{recentPosts.map((post) => (
 				<li>
-					<a href={`/blog/${post.id}`}>
+					<a href={`/blog/${post.id}/`}>
 						<span class="recent-title">
 							{post.data.seriesTitle && post.data.seriesTotal
 								? `${post.data.seriesTitle} series (${post.data.seriesTotal} parts)`
@@ -97,8 +112,8 @@ const featured = [
 			))}
 		</ul>
 		<p class="more-links">
-			More on the <a href="/blog">blog</a>, my <a href="/books">book reviews</a>,
-			<a href="/travel">travel</a>, and <a href="/work">work</a>.
+			More on the <a href="/blog/">blog</a>, my <a href="/books/">book reviews</a>,
+			<a href="/travel/">travel</a>, and <a href="/work/">work</a>.
 		</p>
 	</section>
 

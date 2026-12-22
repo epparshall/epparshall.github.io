@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { readingMinutes } from '../lib/reading-time';
 
 const posts = await getCollection('blog', ({ data }) => {
 	return data.draft !== true;
@@ -69,7 +70,7 @@ const allTags = Array.from(
 				data-tags={(post.data.tags || []).join(',')}
 				data-series={post.data.seriesTitle?.toLowerCase() || ''}
 			>
-				<a href={`/blog/${post.id}`}>
+				<a href={`/blog/${post.id}/`}>
 					<div class="post-meta">
 						<time datetime={post.data.pubDate.toISOString()}>
 							{post.data.pubDate.toLocaleDateString('en-US', {
@@ -78,7 +79,7 @@ const allTags = Array.from(
 								timeZone: 'UTC'
 							})}
 						</time>
-						<span class="read-time">{Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 230))} min read</span>
+						<span class="read-time">{readingMinutes(post.body)} min read</span>
 						{post.data.seriesTitle && post.data.seriesPart && post.data.seriesTotal && (
 							<span class="series-chip">
 								{post.data.seriesTitle} Series {post.data.seriesPart}/{post.data.seriesTotal}

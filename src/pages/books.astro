@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { imageAttributes } from '../lib/images.mjs';
 
 const books = await getCollection('books');
 const bookById = new Map(books.map(book => [book.id, book]));
@@ -10,6 +11,10 @@ const sections = (bookGroups?.data.categories ?? []).map(category => ({
 	title: category.title,
 	books: category.books.map(id => bookById.get(id)).filter(book => book !== undefined),
 })).filter(section => section.books.length > 0);
+
+const coverAttrs = new Map(await Promise.all(
+	books.map(async book => [book.id, book.data.image ? await imageAttributes(book.data.image, '100px') : {}] as const)
+));
 ---
 
 <BaseLayout title="Books" description="Evan Parshall's book reviews, grouped by topic.">
@@ -33,7 +38,7 @@ const sections = (bookGroups?.data.categories ?? []).map(category => ({
 					<li class="book-item">
 						{book.data.image && (
 							<div class="book-cover">
-								<img src={book.data.image} alt="" loading="lazy" decoding="async" />
+								<img src={book.data.image} alt="" loading="lazy" decoding="async" {...coverAttrs.get(book.id)} />
 							</div>
 						)}
 						<div class="book-info">

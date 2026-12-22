@@ -16,7 +16,7 @@ A big handful of dark greens: spinach, kale, arugula, or whatever's in the fridg
 
 The greens are the only ingredient that makes people hesitate, but with the berries in the mix you almost cannot taste them. Unless you put in too much arugula, in which case you will get an aftertaste.
 
-If you do not want to pick up fresh greens every week, frozen greens are a fine substitute and keep for a long time. They are also a good backup for the mornings when you have run out of fresh and do not want to break the habit. The smoothie ends up being a little colder, so beware of brainfreeze with this substitute.
+If you do not want to pick up fresh greens every week, frozen greens are a fine substitute and keep for a long time. They are also a good backup for the mornings when you have run out of fresh and do not want to break the habit. The smoothie ends up being a little colder, so beware of brain freeze with this substitute.
 
 There are a couple reasons rotating your greens matters. Spinach is high in oxalates, and oxalates are the primary component of the most common type of kidney stone. A big handful of raw spinach every single morning, forever, is enough to be a concern if you are already prone to calcium oxalate stones. Kale and arugula are much lower in oxalates than spinach, so rotating through them is the easy fix. If you have a history of kidney stones, do not make this a spinach-only smoothie.
 

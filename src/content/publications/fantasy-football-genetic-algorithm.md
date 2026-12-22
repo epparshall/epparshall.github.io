@@ -1,6 +1,6 @@
 ---
 title: "A Genetic Algorithm for Optimizing Fantasy Football Trades with Playoff Biasing"
-publisher: "Arxiv"
+publisher: "arXiv"
 pubDate: 2025-11-05
 link: "https://arxiv.org/abs/2511.17535"
 ---

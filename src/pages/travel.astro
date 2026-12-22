@@ -1,9 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { imageAttributes } from '../lib/images.mjs';
 
 const destinations = await getCollection('travel');
 destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const coverAttrs = new Map(await Promise.all(
+	destinations.map(async (dest) => [
+		dest.id,
+		dest.data.image ? await imageAttributes(dest.data.image, '(max-width: 700px) 100vw, 460px') : {},
+	] as const)
+));
 ---
 
 <BaseLayout title="Travel" description="Evan Parshall's travel stories and practical advice from the Stans, Colombia, Peru, Switzerland, Germany, India, Guatemala, Portugal, and Spain.">
@@ -13,13 +21,13 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 	</header>
 
 	<section class="resources-link">
-		<a href="/travel/resources">
-			<span class="icon">✈️</span>
+		<a href="/travel/resources/">
+			<span class="icon" aria-hidden="true">✈️</span>
 			<div class="resource-text">
 				<strong>General Tips & Resources</strong>
 				<p>Strategies for packing, gear, and travel logistics.</p>
 			</div>
-			<span class="arrow">&rarr;</span>
+			<span class="arrow" aria-hidden="true">&rarr;</span>
 		</a>
 	</section>
 
@@ -28,7 +36,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 		<div class="travel-list">
 			{destinations.map((dest) => (
 				<article class="travel-item">
-					<a href={`/travel/${dest.id}`} class="travel-card">
+					<a href={`/travel/${dest.id}/`} class="travel-card">
 						{dest.data.image && (
 							<img
 								class="travel-cover"
@@ -36,6 +44,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 								alt=""
 								loading="lazy"
 								decoding="async"
+								{...coverAttrs.get(dest.id)}
 							/>
 						)}
 						<time class="date" datetime={dest.data.date.toISOString()}>
@@ -45,7 +54,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 								timeZone: 'UTC',
 							})}
 						</time>
-						<h2>{dest.data.destination}</h2>
+						<h3>{dest.data.destination}</h3>
 						{dest.data.description && <p>{dest.data.description}</p>}
 						<span class="read-more">Read travel review &rarr;</span>
 					</a>
@@ -146,7 +155,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 	.travel-list {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 		gap: 1rem;
 	}
 
@@ -193,7 +202,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 		margin-bottom: 1rem;
 	}
 
-	.travel-card h2 {
+	.travel-card h3 {
 		margin-top: 0;
 		font-size: 1.75rem;
 		margin-bottom: 1rem;
@@ -269,7 +278,7 @@ destinations.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 			margin: -1.15rem -1.15rem 1rem;
 		}
 
-		.travel-card h2 {
+		.travel-card h3 {
 			font-size: 1.35rem;
 			margin-bottom: 0.65rem;
 		}

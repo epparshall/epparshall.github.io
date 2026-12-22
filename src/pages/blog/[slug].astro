@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { countWords, readingMinutes } from '../../lib/reading-time';
 
 export async function getStaticPaths() {
 	const blogEntries = await getCollection('blog', ({ data }) => {
@@ -21,18 +22,10 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
 	timeZone: 'UTC',
 });
 
-// ~230 words a minute, ignoring markdown/HTML syntax and footnote definitions.
-const words = (entry.body ?? '')
-	.replace(/^\[\^[^\]]+\]:.*$/gm, '')
-	.replace(/<[^>]+>|!?\[([^\]]*)\]\([^)]*\)|[#*_`>|-]/g, ' $1 ')
-	.split(/\s+/)
-	.filter(Boolean).length;
-const readingMinutes = Math.max(1, Math.round(words / 230));
-
 // Long posts get an automatic table of contents, unless the post already has its own.
 const sections = headings.filter((h) => h.depth === 2 && h.slug !== 'footnote-label');
 const hasOwnContents = sections.some((h) => /^contents$/i.test(h.text.trim()));
-const showToc = !hasOwnContents && sections.length >= 4 && words >= 1200;
+const showToc = !hasOwnContents && sections.length >= 4 && countWords(entry.body) >= 1200;
 const publishedEntries = await getCollection('blog', ({ data }) => {
 	return data.draft !== true;
 });
@@ -66,6 +59,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 	description={entry.data.description}
 	type="article"
 	publishedDate={pubDate}
+	updatedDate={updatedDate}
 	jsonLd={postJsonLd}
 >
 	<article class="blog-post">
@@ -80,7 +74,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 				<span class="post-meta-group">
 					<span>Published <time datetime={pubDate.toISOString()}>{dateFormat.format(pubDate)}</time></span>
 					<span aria-hidden="true">&middot;</span>
-					<span>{readingMinutes} min read</span>
+					<span>{readingMinutes(entry.body)} min read</span>
 				</span>
 				{updatedDate && (
 					<span class="post-meta-group">
@@ -102,7 +96,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 					aria-label={`${entry.data.seriesTitle} series quick navigation`}
 				>
 					{previousSeriesEntry ? (
-						<a class="previous" href={`/blog/${previousSeriesEntry.id}`}>
+						<a class="previous" href={`/blog/${previousSeriesEntry.id}/`}>
 							<span>Previous</span>
 							<strong>{previousSeriesEntry.data.title}</strong>
 						</a>
@@ -110,7 +104,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 						<span class="series-nav-compact-spacer" aria-hidden="true"></span>
 					)}
 					{nextSeriesEntry ? (
-						<a class="next" href={`/blog/${nextSeriesEntry.id}`}>
+						<a class="next" href={`/blog/${nextSeriesEntry.id}/`}>
 							<span>Next</span>
 							<strong>{nextSeriesEntry.data.title}</strong>
 						</a>
@@ -128,14 +122,14 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 				</ol>
 			</details>
 		)}
-		<div class="content">
+		<div class:list={['content', { 'number-columns': entry.data.tags?.includes('Finance') }]}>
 			<Content />
 		</div>
 		<footer>
 			{seriesEntries.length > 1 && (
 				<nav class="series-nav" aria-label={`${entry.data.seriesTitle} series`}>
 					{previousSeriesEntry ? (
-						<a class="series-link previous" href={`/blog/${previousSeriesEntry.id}`}>
+						<a class="series-link previous" href={`/blog/${previousSeriesEntry.id}/`}>
 							<span>Previous</span>
 							<strong>{previousSeriesEntry.data.title}</strong>
 						</a>
@@ -143,7 +137,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 						<span class="series-link-placeholder" aria-hidden="true"></span>
 					)}
 					{nextSeriesEntry ? (
-						<a class="series-link next" href={`/blog/${nextSeriesEntry.id}`}>
+						<a class="series-link next" href={`/blog/${nextSeriesEntry.id}/`}>
 							<span>Next</span>
 							<strong>{nextSeriesEntry.data.title}</strong>
 						</a>
@@ -152,7 +146,7 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 					)}
 				</nav>
 			)}
-			<a href="/blog">&larr; Back to all posts</a>
+			<a href="/blog/">&larr; Back to all posts</a>
 		</footer>
 	</article>
 </BaseLayout>
@@ -534,12 +528,14 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 		background-color: var(--color-accent-soft);
 	}
 
-	.content :global(td:nth-child(2)),
-	.content :global(td:nth-child(4)),
-	.content :global(td:nth-child(5)),
-	.content :global(th:nth-child(2)),
-	.content :global(th:nth-child(4)),
-	.content :global(th:nth-child(5)) {
+	/* The Finance tables put dollar amounts and percentages in these columns. Other posts
+	   have text there, so their tables stay left-aligned. */
+	.number-columns :global(td:nth-child(2)),
+	.number-columns :global(td:nth-child(4)),
+	.number-columns :global(td:nth-child(5)),
+	.number-columns :global(th:nth-child(2)),
+	.number-columns :global(th:nth-child(4)),
+	.number-columns :global(th:nth-child(5)) {
 		text-align: right;
 	}
 

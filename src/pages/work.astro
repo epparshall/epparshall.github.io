@@ -27,6 +27,7 @@ const pubsWithContent = await Promise.all(
 						{pub.data.publisher} &middot; {pub.data.pubDate.toLocaleDateString('en-US', {
 							year: 'numeric',
 							month: 'long',
+							timeZone: 'UTC',
 						})}
 					</p>
 					<h2><a href={pub.data.link}>{pub.data.title}</a></h2>

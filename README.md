@@ -27,7 +27,7 @@ Working on this site with an AI agent? `AGENTS.md` has the writing style, design
 - `src/pages/` holds the page templates. `/publications` redirects to `/work` (see `astro.config.mjs`).
 - `src/config/affiliate.mjs` holds the Amazon Associates tag. Leave it empty and links stay untagged; set it and every Amazon link is tagged and the footer shows the disclosure.
 - `readme/` holds the card at the top of this README. Edit the text in `readme/build_card.py` and run `python3 readme/build_card.py` (needs numpy, opencv-python, and Pillow). It writes both SVGs under new hashed names and updates the links above, which stops GitHub showing a cached old card.
-- `public/images/` holds photos. Resize anything new to about 1600px on the long edge and strip location metadata before committing; phone photos are 3 to 8 MB each and carry GPS coordinates.
+- `public/images/` holds photos. Resize anything new to about 1600px on the long edge and strip location metadata before committing; phone photos are 3 to 8 MB each and carry GPS coordinates. The build makes smaller WebP copies for cards and phones (`src/lib/images.mjs`).
 
 ## Writing a post
 

@@ -17,6 +17,8 @@ points here, so there is one file to maintain.
 - **He reviews on the dev server before anything goes live.** Run `npm run dev` (port 4321),
   make the changes, and let him look. Push only when he says so. He sometimes edits files
   himself between your changes; build on his edits instead of reverting them.
+- **Do not commit unless he asks.** Leave changes in the working tree so he can read the diff
+  in source control first.
 - **Pushing means committing to `main` and pushing.** No pull requests. GitHub Actions
   deploys to GitHub Pages in about a minute; confirm the deploy and spot-check the live page.
 - **He proofreads closely and catches grammar slips.** Reread every sentence you write or
@@ -74,6 +76,8 @@ which sentences are yours so he can check them.
 - **Travel tips** (`src/content/travelResources/`): a fixed template. Short intro, then
   `### Why I like it` (bolded-lead bullets), `### Small tradeoffs`, `### Practical takeaway`,
   and a product link at the end, for example `[View on Amazon](https://www.amazon.com/dp/ASIN)`.
+  Keep writing the sections as `###`. A markdown plugin renders them as h2 so the heading
+  outline stays in order.
   Evan carries the Anker Nano A1653 power bank every day when he travels and describes it
   as an extra life for his phone. See `anker-nano-power-bank.md`.
   Evan recommends a month of ChatGPT Plus for travel, especially when he does not speak
@@ -172,7 +176,12 @@ which sentences are yours so he can check them.
 - **Every page needs a description.** Blog posts, travel stories, and travel tips set one in
   frontmatter; it is used for search results and link previews.
 - **URLs end in a trailing slash** (`/books/breath/`), matching the sitemap and canonical
-  links. Use that form anywhere a full page URL is written out.
+  links. Use that form anywhere a full page URL is written out, and in template links.
+  GitHub Pages redirects the slashless form. A markdown plugin in `astro.config.mjs` adds the
+  slash to links inside posts. RSS guids stay slashless on purpose, so feed readers do not
+  show old posts as new.
+- **Table columns are left-aligned** except in Finance posts, where columns 2, 4, and 5 are
+  right-aligned for dollar amounts.
 - **Google Search Console and Bing Webmaster Tools are set up** with the sitemap at
   `/sitemap-index.xml` (and `/sitemap-0.xml`). `public/robots.txt` points crawlers at it.
 - **`/publications` redirects to `/work`** (`astro.config.mjs`). The tab was renamed because
@@ -208,6 +217,18 @@ which sentences are yours so he can check them.
   img.thumbnail((1600, 1600))
   img.save(path, 'JPEG', quality=82, optimize=True, progressive=True)  # no EXIF is written
   ```
+- **Smaller copies are automatic.** Photos in `public/images/travel` and `public/images/books`
+  get WebP copies at build time (`src/lib/images.mjs`), and pages pick the right size. Keep
+  writing plain `<img src="/images/travel/name.jpg" alt="..." />` in stories. In templates,
+  spread `imageAttributes()` onto the `<img>`.
+
+## The share card
+
+`public/og-image.jpg` (1200x630) is the link preview for pages without their own image. Evan
+chose the Acatenango sunrise photo, with his name in Inter and "Writing on technology, books,
+travel, and wellbeing" in Source Serif 4. He wants the camel version kept as an alternate in
+`design/og-image-camel.jpg`, outside `public/` so it is not deployed. To switch, copy it over
+`public/og-image.jpg` and update the `og:image:alt` text in `src/layouts/BaseLayout.astro`.
 
 ## The README card
 

@@ -53,6 +53,12 @@ const { Content } = await render(entry);
 		font-size: 1.15rem;
 	}
 
+	/* Tip sections are ### in markdown and render as h2 (see astro.config.mjs). */
+	.content :global(h2) {
+		font-size: 1.5rem;
+		margin-top: 2rem;
+	}
+
 	.resource-detail footer {
 		margin-top: 4rem;
 		padding-top: 2rem;
