@@ -151,6 +151,39 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 	</article>
 </BaseLayout>
 
+<script>
+	document.querySelectorAll<HTMLElement>('.content .prompt').forEach((box) => {
+		const text = Array.from(box.children)
+			.map((el) =>
+				el.tagName === 'OL'
+					? Array.from(el.children).map((li, i) => `${i + 1}. ${li.textContent?.trim()}`).join('\n')
+					: el.textContent?.trim()
+			)
+			.join('\n\n');
+
+		const header = document.createElement('div');
+		header.className = 'prompt-header';
+		const label = document.createElement('span');
+		label.textContent = 'Prompt';
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'prompt-copy';
+		button.textContent = 'Copy';
+		button.setAttribute('aria-live', 'polite');
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(text);
+				button.textContent = 'Copied';
+			} catch {
+				button.textContent = 'Could not copy';
+			}
+			setTimeout(() => (button.textContent = 'Copy'), 2000);
+		});
+		header.append(label, button);
+		box.prepend(header);
+	});
+</script>
+
 <style>
 	.series-label {
 		display: inline-flex;
@@ -471,6 +504,60 @@ const nextSeriesEntry = currentSeriesIndex >= 0 && currentSeriesIndex < seriesEn
 		color: var(--color-accent);
 		text-decoration: underline;
 		font-weight: 600;
+	}
+
+	/* A prompt readers can copy. The script above adds the header and Copy button. */
+	.content :global(.prompt) {
+		margin: 0 0 2rem;
+		padding: 1.25rem 1.4rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+
+	.content :global(.prompt p) {
+		margin: 0 0 1rem;
+	}
+
+	.content :global(.prompt ol) {
+		margin: 0 0 1rem;
+		padding-inline-start: 1.5em;
+	}
+
+	.content :global(.prompt li) {
+		margin: 0 0 0.45rem;
+	}
+
+	.content :global(.prompt > :last-child) {
+		margin-bottom: 0;
+	}
+
+	.content :global(.prompt-header) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin: -0.35rem 0 0.75rem;
+		color: var(--color-text-light);
+		font-size: 0.9rem;
+		font-weight: 650;
+	}
+
+	.content :global(.prompt-copy) {
+		min-height: 2.75rem;
+		padding: 0.35rem 1rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		background: var(--color-surface);
+		color: var(--color-accent-strong);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.content :global(.prompt-copy:hover) {
+		border-color: var(--color-accent-border);
 	}
 
 	/* Table Styles */
